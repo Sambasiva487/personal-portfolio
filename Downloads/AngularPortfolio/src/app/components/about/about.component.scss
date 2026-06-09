@@ -1,0 +1,104 @@
+.about {
+  position: relative;
+  overflow: hidden;
+
+  &__orb {
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 60%;
+    transform: translate(-50%, -50%);
+    opacity: 0.06;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+
+    @media (max-width: 860px) {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+  }
+
+  &__bio {
+    color: var(--text-secondary);
+    line-height: 1.85;
+    margin-bottom: 18px;
+    font-size: 1rem;
+  }
+
+  &__tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      padding: 6px 16px;
+      border-radius: 100px;
+      background: rgba(124, 58, 237, 0.12);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+      color: var(--accent-violet);
+      letter-spacing: 0.04em;
+      transition: var(--transition-smooth);
+
+      &:hover {
+        background: rgba(124, 58, 237, 0.22);
+        border-color: rgba(124, 58, 237, 0.5);
+      }
+    }
+  }
+
+  &__terminal {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+
+    .terminal__header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      background: rgba(255, 255, 255, 0.02);
+      border-bottom: 1px solid var(--glass-border);
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+
+        &--red { background: #ff5f57; }
+        &--yellow { background: #febc2e; }
+        &--green { background: #28c840; }
+      }
+
+      .terminal__title {
+        margin: 0 auto;
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+    }
+
+    .terminal__body {
+      padding: 28px;
+
+      pre {
+        font-family: var(--font-mono);
+        font-size: 0.82rem;
+        line-height: 2;
+        white-space: pre-wrap;
+
+        .t-key { color: #7dd3fc; }
+        .t-str { color: #86efac; }
+        .t-num { color: #fca5a5; }
+        .t-bool { color: #fb923c; }
+        .t-brace { color: var(--text-secondary); }
+      }
+    }
+  }
+}

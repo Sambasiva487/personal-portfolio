@@ -1,0 +1,33 @@
+<section class="skills" id="skills">
+  <div class="container">
+    <div class="skills__header reveal">
+      <span class="section-label">// tech stack</span>
+      <h2 class="section-title">Skills &amp; Technologies</h2>
+      <p class="section-subtitle">Technologies I use to build robust, scalable solutions from backend to browser.</p>
+    </div>
+
+    <div class="skills__filters reveal">
+      <button
+        *ngFor="let cat of categories"
+        class="filter-btn"
+        [class.active]="activeCategory === cat"
+        (click)="setCategory(cat)">
+        {{ cat }}
+      </button>
+    </div>
+
+    <div class="skills__grid">
+      <div
+        class="skill-card glass glass-hover reveal"
+        *ngFor="let skill of filteredSkills; let i = index"
+        [style.transition-delay]="i * 40 + 'ms'">
+        <div class="skill-card__icon">{{ skill.icon }}</div>
+        <div class="skill-card__name">{{ skill.name }}</div>
+        <div class="skill-card__bar">
+          <div class="skill-card__fill" [style.width.%]="skill.level"></div>
+        </div>
+        <div class="skill-card__level">{{ skill.level }}%</div>
+      </div>
+    </div>
+  </div>
+</section>

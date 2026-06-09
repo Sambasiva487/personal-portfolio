@@ -1,0 +1,21 @@
+<nav class="navbar" [class.scrolled]="isScrolled">
+  <div class="nav-inner">
+    <span class="logo">SSK.</span>
+
+    <ul class="nav-links" [class.open]="menuOpen">
+      <li><a href="#about" (click)="closeMenu()">about</a></li>
+      <li><a href="#skills" (click)="closeMenu()">skills</a></li>
+      <li><a href="#experience" (click)="closeMenu()">experience</a></li>
+      <li><a href="#projects" (click)="closeMenu()">projects</a></li>
+      <li><a href="#contact" (click)="closeMenu()">contact</a></li>
+    </ul>
+
+    <a href="mailto:sambasiva281539@gmail.com" class="nav-cta">hire me</a>
+
+    <div class="menu-toggle" (click)="toggleMenu()" [class.open]="menuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+  </div>
+</nav>
